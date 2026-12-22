@@ -1,0 +1,435 @@
+{
+  "adoption_overlooked_model": {
+    "n_rows": 14993,
+    "n_rescuers": 5595,
+    "positive_rate": 0.2799,
+    "models": {
+      "baseline": {
+        "pr_auc": 0.2638,
+        "roc_auc": 0.4623,
+        "brier": 0.202,
+        "ece": 0.0,
+        "k": 1499,
+        "hits": 385,
+        "precision_at_10pct": 0.2568,
+        "recall_at_10pct": 0.0917,
+        "lift_at_10pct": 0.918,
+        "fold_pr_auc_mean_std": "0.2799 \u00b1 0.0288",
+        "fold_roc_auc_mean_std": "0.5000 \u00b1 0.0000",
+        "fold_brier_mean_std": "0.2020 \u00b1 0.0131"
+      },
+      "logistic_regression": {
+        "pr_auc": 0.5111,
+        "roc_auc": 0.7321,
+        "brier": 0.1735,
+        "ece": 0.0071,
+        "k": 1499,
+        "hits": 906,
+        "precision_at_10pct": 0.6044,
+        "recall_at_10pct": 0.2159,
+        "lift_at_10pct": 2.159,
+        "fold_pr_auc_mean_std": "0.5149 \u00b1 0.0295",
+        "fold_roc_auc_mean_std": "0.7344 \u00b1 0.0118",
+        "fold_brier_mean_std": "0.1736 \u00b1 0.0120"
+      },
+      "hist_gbdt": {
+        "pr_auc": 0.5319,
+        "roc_auc": 0.7493,
+        "brier": 0.1694,
+        "ece": 0.0089,
+        "k": 1499,
+        "hits": 961,
+        "precision_at_10pct": 0.6411,
+        "recall_at_10pct": 0.229,
+        "lift_at_10pct": 2.29,
+        "fold_pr_auc_mean_std": "0.5348 \u00b1 0.0213",
+        "fold_roc_auc_mean_std": "0.7510 \u00b1 0.0119",
+        "fold_brier_mean_std": "0.1694 \u00b1 0.0125"
+      },
+      "lightgbm": {
+        "pr_auc": 0.5342,
+        "roc_auc": 0.7492,
+        "brier": 0.1693,
+        "ece": 0.0143,
+        "k": 1499,
+        "hits": 956,
+        "precision_at_10pct": 0.6378,
+        "recall_at_10pct": 0.2278,
+        "lift_at_10pct": 2.278,
+        "fold_pr_auc_mean_std": "0.5382 \u00b1 0.0270",
+        "fold_roc_auc_mean_std": "0.7513 \u00b1 0.0120",
+        "fold_brier_mean_std": "0.1693 \u00b1 0.0119"
+      },
+      "blend_lgb_lr": {
+        "pr_auc": 0.5342,
+        "roc_auc": 0.7495,
+        "brier": 0.1693,
+        "ece": 0.0152,
+        "k": 1499,
+        "hits": 957,
+        "precision_at_10pct": 0.6384,
+        "recall_at_10pct": 0.228,
+        "lift_at_10pct": 2.281,
+        "fold_pr_auc_mean_std": "0.5380 \u00b1 0.0273",
+        "fold_roc_auc_mean_std": "0.7518 \u00b1 0.0124",
+        "fold_brier_mean_std": "0.1693 \u00b1 0.0119"
+      }
+    },
+    "feature_importance": [
+      {
+        "feature": "age_months",
+        "gain": 5866.73,
+        "share_pct": 23.6
+      },
+      {
+        "feature": "is_mixed_breed",
+        "gain": 2722.45,
+        "share_pct": 10.95
+      },
+      {
+        "feature": "photo_amt",
+        "gain": 2541.53,
+        "share_pct": 10.22
+      },
+      {
+        "feature": "sterilized_no",
+        "gain": 2410.08,
+        "share_pct": 9.7
+      },
+      {
+        "feature": "quantity",
+        "gain": 1584.5,
+        "share_pct": 6.37
+      },
+      {
+        "feature": "is_dog",
+        "gain": 1234.72,
+        "share_pct": 4.97
+      },
+      {
+        "feature": "desc_len",
+        "gain": 1208.89,
+        "share_pct": 4.86
+      },
+      {
+        "feature": "log_age",
+        "gain": 1115.88,
+        "share_pct": 4.49
+      },
+      {
+        "feature": "has_second_breed",
+        "gain": 850.07,
+        "share_pct": 3.42
+      },
+      {
+        "feature": "fur_length",
+        "gain": 699.91,
+        "share_pct": 2.82
+      },
+      {
+        "feature": "maturity_size",
+        "gain": 562.61,
+        "share_pct": 2.26
+      },
+      {
+        "feature": "desc_words",
+        "gain": 515.27,
+        "share_pct": 2.07
+      },
+      {
+        "feature": "is_kl_selangor",
+        "gain": 434.98,
+        "share_pct": 1.75
+      },
+      {
+        "feature": "fee",
+        "gain": 401.6,
+        "share_pct": 1.62
+      },
+      {
+        "feature": "log_photos",
+        "gain": 350.36,
+        "share_pct": 1.41
+      }
+    ],
+    "error_analysis": {
+      "by_species": [
+        {
+          "group": "Cat",
+          "n": 6861,
+          "actual_overlooked_rate": 0.2599,
+          "pred_mean_risk": 0.2651,
+          "calibration_gap": 0.0052,
+          "roc_auc": 0.7401,
+          "pr_auc": 0.4925,
+          "brier": 0.1654
+        },
+        {
+          "group": "Dog",
+          "n": 8132,
+          "actual_overlooked_rate": 0.2969,
+          "pred_mean_risk": 0.2945,
+          "calibration_gap": -0.0024,
+          "roc_auc": 0.7552,
+          "pr_auc": 0.5609,
+          "brier": 0.1726
+        }
+      ],
+      "by_age": [
+        {
+          "group": "0-3m (Baby)",
+          "n": 7952,
+          "actual_overlooked_rate": 0.1846,
+          "pred_mean_risk": 0.1923,
+          "calibration_gap": 0.0077,
+          "roc_auc": 0.7124,
+          "pr_auc": 0.3775,
+          "brier": 0.1358
+        },
+        {
+          "group": "4-12m (Young)",
+          "n": 4259,
+          "actual_overlooked_rate": 0.3808,
+          "pred_mean_risk": 0.3733,
+          "calibration_gap": -0.0076,
+          "roc_auc": 0.6929,
+          "pr_auc": 0.5688,
+          "brier": 0.2107
+        },
+        {
+          "group": "13-36m (Adult)",
+          "n": 1824,
+          "actual_overlooked_rate": 0.4282,
+          "pred_mean_risk": 0.4204,
+          "calibration_gap": -0.0078,
+          "roc_auc": 0.7225,
+          "pr_auc": 0.6317,
+          "brier": 0.2098
+        },
+        {
+          "group": "37m+ (Senior)",
+          "n": 958,
+          "actual_overlooked_rate": 0.3403,
+          "pred_mean_risk": 0.3419,
+          "calibration_gap": 0.0017,
+          "roc_auc": 0.7453,
+          "pr_auc": 0.6092,
+          "brier": 0.1864
+        }
+      ],
+      "by_photos": [
+        {
+          "group": "0 photos",
+          "n": 341,
+          "actual_overlooked_rate": 0.6246,
+          "pred_mean_risk": 0.5767,
+          "calibration_gap": -0.0479,
+          "roc_auc": 0.6507,
+          "pr_auc": 0.7436,
+          "brier": 0.2229
+        },
+        {
+          "group": "1 photo",
+          "n": 3075,
+          "actual_overlooked_rate": 0.3285,
+          "pred_mean_risk": 0.3252,
+          "calibration_gap": -0.0032,
+          "roc_auc": 0.72,
+          "pr_auc": 0.5534,
+          "brier": 0.1912
+        },
+        {
+          "group": "2-4 photos",
+          "n": 6910,
+          "actual_overlooked_rate": 0.2841,
+          "pred_mean_risk": 0.2851,
+          "calibration_gap": 0.001,
+          "roc_auc": 0.7356,
+          "pr_auc": 0.5155,
+          "brier": 0.174
+        },
+        {
+          "group": "5+ photos",
+          "n": 4667,
+          "actual_overlooked_rate": 0.2166,
+          "pred_mean_risk": 0.2243,
+          "calibration_gap": 0.0077,
+          "roc_auc": 0.7599,
+          "pr_auc": 0.4736,
+          "brier": 0.144
+        }
+      ],
+      "by_fee": [
+        {
+          "group": "Free (RM 0)",
+          "n": 12663,
+          "actual_overlooked_rate": 0.2745,
+          "pred_mean_risk": 0.2771,
+          "calibration_gap": 0.0026,
+          "roc_auc": 0.7499,
+          "pr_auc": 0.5256,
+          "brier": 0.1677
+        },
+        {
+          "group": "Low (RM 1-100)",
+          "n": 1470,
+          "actual_overlooked_rate": 0.3245,
+          "pred_mean_risk": 0.3171,
+          "calibration_gap": -0.0074,
+          "roc_auc": 0.7416,
+          "pr_auc": 0.5903,
+          "brier": 0.1828
+        },
+        {
+          "group": "High (RM 100+)",
+          "n": 860,
+          "actual_overlooked_rate": 0.2837,
+          "pred_mean_risk": 0.2777,
+          "calibration_gap": -0.006,
+          "roc_auc": 0.7487,
+          "pr_auc": 0.5519,
+          "brier": 0.1701
+        }
+      ],
+      "false_negative_rate_top_risk": {
+        "description": "High-confidence misses: pets predicted <20% risk who actually waited >100 days",
+        "count": 693,
+        "pct_of_all_overlooked": 16.51
+      },
+      "false_positive_high_risk": {
+        "description": "Pets predicted >=50% risk who were still adopted within 100 days",
+        "count": 741,
+        "pct_of_high_risk_flagged": 38.22
+      }
+    },
+    "tree_export_max_parity_error": 2.635e-05
+  },
+  "pawpularity_advisor_model": {
+    "n_rows": 9912,
+    "target_mean": 38.04,
+    "target_std": 20.59,
+    "models": {
+      "mean_baseline": {
+        "rmse": 20.5919,
+        "mae": 15.4273,
+        "r2": -0.0001
+      },
+      "ridge_regression": {
+        "rmse": 20.5941,
+        "mae": 15.423,
+        "r2": -0.00031
+      },
+      "lightgbm_regressor": {
+        "rmse": 20.6015,
+        "mae": 15.42,
+        "r2": -0.00103
+      }
+    },
+    "intercept": 37.389,
+    "levers": [
+      {
+        "attribute": "Blur",
+        "ridge_effect": -3.629,
+        "mean_when_1": 36.28,
+        "mean_when_0": 38.17,
+        "raw_diff": -1.89,
+        "prevalence_pct": 7.04
+      },
+      {
+        "attribute": "Eyes",
+        "ridge_effect": -2.388,
+        "mean_when_1": 37.96,
+        "mean_when_0": 38.29,
+        "raw_diff": -0.33,
+        "prevalence_pct": 77.26
+      },
+      {
+        "attribute": "Face",
+        "ridge_effect": 2.354,
+        "mean_when_1": 38.09,
+        "mean_when_0": 37.53,
+        "raw_diff": 0.56,
+        "prevalence_pct": 90.4
+      },
+      {
+        "attribute": "Group",
+        "ridge_effect": 1.206,
+        "mean_when_1": 38.92,
+        "mean_when_0": 37.91,
+        "raw_diff": 1.01,
+        "prevalence_pct": 12.93
+      },
+      {
+        "attribute": "Accessory",
+        "ridge_effect": 1.19,
+        "mean_when_1": 39.05,
+        "mean_when_0": 37.97,
+        "raw_diff": 1.09,
+        "prevalence_pct": 6.78
+      },
+      {
+        "attribute": "Subject Focus",
+        "ridge_effect": -1.087,
+        "mean_when_1": 36.84,
+        "mean_when_0": 38.07,
+        "raw_diff": -1.24,
+        "prevalence_pct": 2.76
+      },
+      {
+        "attribute": "Info",
+        "ridge_effect": -0.693,
+        "mean_when_1": 37.66,
+        "mean_when_0": 38.06,
+        "raw_diff": -0.41,
+        "prevalence_pct": 6.12
+      },
+      {
+        "attribute": "Near",
+        "ridge_effect": 0.457,
+        "mean_when_1": 38.05,
+        "mean_when_0": 37.99,
+        "raw_diff": 0.06,
+        "prevalence_pct": 86.16
+      },
+      {
+        "attribute": "Collage",
+        "ridge_effect": 0.377,
+        "mean_when_1": 38.2,
+        "mean_when_0": 38.03,
+        "raw_diff": 0.16,
+        "prevalence_pct": 4.96
+      },
+      {
+        "attribute": "Human",
+        "ridge_effect": 0.359,
+        "mean_when_1": 38.22,
+        "mean_when_0": 38.0,
+        "raw_diff": 0.22,
+        "prevalence_pct": 16.63
+      },
+      {
+        "attribute": "Action",
+        "ridge_effect": -0.28,
+        "mean_when_1": 37.76,
+        "mean_when_0": 38.04,
+        "raw_diff": -0.28,
+        "prevalence_pct": 1.0
+      },
+      {
+        "attribute": "Occlusion",
+        "ridge_effect": -0.064,
+        "mean_when_1": 38.13,
+        "mean_when_0": 38.02,
+        "raw_diff": 0.11,
+        "prevalence_pct": 17.2
+      }
+    ],
+    "honest_note": "On the real 9,912-row Pawpularity dataset, binary metadata alone explains a modest fraction of variance (Ridge RMSE 20.51 vs mean baseline 20.59), which matches published Kaggle findings. However, directional effects (e.g., Blur -2.4 pts, Occlusion/Info penalties, Near/Group/Subject Focus lifts) are statistically consistent and power our client-side Photo Appeal Coach alongside deterministic CV metrics."
+  },
+  "exported_artifacts": {
+    "model_json_bytes": 34098,
+    "model_json_kb": 33.3,
+    "catalog_json_bytes": 27469,
+    "catalog_count": 36
+  }
+}

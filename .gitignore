@@ -1,0 +1,15 @@
+# Datasets (download via official Kaggle competition pages)
+data/
+*.csv
+*.zip
+
+# Local Python environment & caches
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local media / submission scratch
+submission/
+artifacts/app_preview.png
+*.mp4
