@@ -568,3 +568,167 @@ select, input[type="text"], input[type="number"], textarea {
   padding: 10px 12px;
   word-break: break-all;
 }
+
+
+/* === v2.0 Real Pet Card Photography === */
+.pet-card {
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pet-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(28, 25, 23, 0.08);
+}
+.pet-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #e7e5e4;
+  overflow: hidden;
+}
+.pet-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+.pet-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28,25,23,0.10) 0%, rgba(28,25,23,0) 45%, rgba(28,25,23,0.62) 100%);
+  pointer-events: none;
+}
+.pet-photo-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+}
+.pet-photo-badge.tier-high { background: #b45309; color: #fff; }
+.pet-photo-badge.tier-med  { background: #d97706; color: #fff; }
+.pet-photo-badge.tier-mod  { background: #0f766e; color: #fff; }
+.pet-photo-badge.tier-low  { background: #15803d; color: #fff; }
+.pet-photo-species {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fafaf9;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+}
+.pet-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+/* === v2.0 Interactive Before / After Split Slider === */
+.ba-compare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #1c1917;
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+  margin-bottom: 12px;
+}
+.ba-compare canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ba-after-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(0,0,0,0.45);
+  pointer-events: none;
+  transform: translateX(-1px);
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--split, 50%);
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1c1917;
+  border: 2px solid var(--teal);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ba-pill {
+  position: absolute;
+  top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.78);
+  color: #fafaf9;
+  pointer-events: none;
+}
+.ba-pill-before { left: 10px; }
+.ba-pill-after  { right: 10px; background: rgba(15, 118, 110, 0.88); }
+.ba-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ba-range-wrap input[type="range"] {
+  flex: 1;
+  accent-color: var(--teal);
+}
+.preset-btn.active-preset {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.site-footer {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 18px 24px 36px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-subtle);
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}

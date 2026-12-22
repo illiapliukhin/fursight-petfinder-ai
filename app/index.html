@@ -41,7 +41,7 @@
       <div class="section-header">
         <div>
           <h1 class="section-title">Priority Queue for Overlooked Pets</h1>
-          <p class="section-desc">Every shelter profile below is scored live in your browser by a 120-tree LightGBM + Logistic Regression ensemble (5-fold GroupKFold by RescuerID, PR-AUC 0.534, 2.28&times; top-decile lift) to direct micro-sponsorships toward pets most likely to wait 100+ days.</p>
+          <p class="section-desc">Every shelter profile below is scored live in your browser by a 160-tree LightGBM + LR + 600-term TF-IDF ensemble (5-fold GroupKFold by RescuerID, PR-AUC 0.548, ROC-AUC 0.760, 2.40&times; top-decile lift) to direct micro-sponsorships toward pets most likely to wait 100+ days.</p>
         </div>
         <button class="btn btn-primary" id="btn-open-scorer">+ Score a New Pet Live</button>
       </div>
@@ -64,8 +64,8 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Top-Decile Model Lift</div>
-          <div class="kpi-value">2.28&times;</div>
-          <div class="kpi-note">Catches 22.8% of overlooked in top 10%</div>
+          <div class="kpi-value">2.40&times;</div>
+          <div class="kpi-note">Catches 24.0% of overlooked in top 10%</div>
         </div>
       </div>
 
@@ -111,20 +111,26 @@
               Upload Pet Photo
               <input type="file" id="photo-upload" accept="image/*" style="display:none;" />
             </label>
-            <button class="btn" data-preset="kennel_dim">Preset: Dim Kennel</button>
-            <button class="btn" data-preset="backlit_harsh">Preset: Harsh Backlight</button>
-            <button class="btn" data-preset="daylight_clean">Preset: Daylight Portrait</button>
+            <button class="btn preset-btn active-preset" data-preset="dim">Dim Kennel Dog</button>
+            <button class="btn preset-btn" data-preset="flat">Low-Contrast Cat</button>
+            <button class="btn preset-btn" data-preset="good">Golden-Hour Portrait</button>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-            <div>
-              <div class="pet-meta" style="margin-bottom:4px;">Original Input</div>
-              <div class="canvas-frame"><canvas id="canvas-orig"></canvas></div>
+          <div class="ba-compare" id="ba-compare" style="--split:50%;">
+            <canvas id="canvas-orig"></canvas>
+            <div class="ba-after-clip" id="ba-after-clip">
+              <canvas id="canvas-enh"></canvas>
             </div>
-            <div>
-              <div class="pet-meta" style="margin-bottom:4px;">1-Click Auto-Enhanced</div>
-              <div class="canvas-frame"><canvas id="canvas-enh"></canvas></div>
-            </div>
+            <div class="ba-divider" id="ba-divider"></div>
+            <div class="ba-handle" id="ba-handle">&harr;</div>
+            <span class="ba-pill ba-pill-before">Before (Original)</span>
+            <span class="ba-pill ba-pill-after" id="ba-after-label">After (Auto-Enhanced)</span>
+          </div>
+
+          <div class="ba-range-wrap">
+            <span class="pet-meta">Before</span>
+            <input type="range" id="ba-slider" min="0" max="100" value="50" aria-label="Before and After comparison slider" />
+            <span class="pet-meta">After</span>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -230,20 +236,24 @@
                 <td class="mono">0.2638</td><td class="mono">0.4623</td><td class="mono">0.2020</td><td class="mono">25.7%</td><td class="mono">9.2%</td><td class="mono">0.92&times;</td>
               </tr>
               <tr>
-                <td>L2 Logistic Regression (38 features)</td>
-                <td class="mono">0.5111</td><td class="mono">0.7321</td><td class="mono">0.1735</td><td class="mono">60.6%</td><td class="mono">21.6%</td><td class="mono">2.16&times;</td>
+                <td>TF-IDF Description-Only LR (600 terms)</td>
+                <td class="mono">0.3685</td><td class="mono">0.6188</td><td class="mono">0.1958</td><td class="mono">42.4%</td><td class="mono">15.2%</td><td class="mono">1.52&times;</td>
+              </tr>
+              <tr>
+                <td>L2 Logistic Regression (60 features + TF-IDF)</td>
+                <td class="mono">0.5377</td><td class="mono">0.7549</td><td class="mono">0.1684</td><td class="mono">64.0%</td><td class="mono">22.9%</td><td class="mono">2.29&times;</td>
               </tr>
               <tr>
                 <td>HistGradientBoostingClassifier</td>
-                <td class="mono">0.5319</td><td class="mono">0.7493</td><td class="mono">0.1694</td><td class="mono">64.2%</td><td class="mono">22.9%</td><td class="mono">2.29&times;</td>
+                <td class="mono">0.5454</td><td class="mono">0.7548</td><td class="mono">0.1676</td><td class="mono">67.1%</td><td class="mono">24.0%</td><td class="mono">2.40&times;</td>
               </tr>
               <tr>
-                <td>LightGBM (120 compact trees, 33.3 KB JSON)</td>
-                <td class="mono">0.5342</td><td class="mono">0.7492</td><td class="mono">0.1693</td><td class="mono">63.8%</td><td class="mono">22.8%</td><td class="mono">2.28&times;</td>
+                <td>LightGBM (160 compact trees + TF-IDF)</td>
+                <td class="mono">0.5456</td><td class="mono">0.7570</td><td class="mono">0.1671</td><td class="mono">67.3%</td><td class="mono">24.0%</td><td class="mono">2.40&times;</td>
               </tr>
               <tr class="highlight">
-                <td>Deployed Browser Blend (80% LGB + 20% LR)</td>
-                <td class="mono">0.5342</td><td class="mono">0.7495</td><td class="mono">0.1693</td><td class="mono">63.9%</td><td class="mono">22.8%</td><td class="mono">2.28&times;</td>
+                <td>Deployed Browser Blend (78% LGB + 22% LR, 62.0 KB JSON)</td>
+                <td class="mono">0.5481</td><td class="mono">0.7596</td><td class="mono">0.1665</td><td class="mono">67.1%</td><td class="mono">24.0%</td><td class="mono">2.40&times;</td>
               </tr>
             </tbody>
           </table>
@@ -296,6 +306,11 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div><strong>FurSight v2.0</strong> &middot; Built for Kaggle &ldquo;PetFinder.my &ndash; AI Fur Good&rdquo; &middot; 100% client-side browser inference ($0/mo server compute).</div>
+    <div>Illustrative shelter portraits sourced from open-license dog &amp; cat photography datasets (Stanford Dogs / TheCatAPI) bundled locally; Kaggle PetFinder image binaries are not redistributed in this MIT repo.</div>
+  </footer>
 
   <!-- MODAL: SIMULATED SPONSORSHIP -->
   <div class="modal-backdrop" id="modal-sponsor">
